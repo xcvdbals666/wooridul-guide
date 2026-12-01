@@ -41,9 +41,10 @@
     border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:5}
   .home-btn::after{content:"";position:absolute;top:7px;right:8px;width:7px;height:7px;border-radius:50%;background:#ff8a3d}
   .home-btn svg{width:20px;height:20px}
-  .search-panel{display:none;position:absolute;top:54px;left:10px;right:10px;z-index:8;background:#fff;border-radius:16px;padding:12px;box-shadow:0 8px 28px rgba(20,50,110,.22)}
-  .search-panel.open{display:block}
-  .search-panel input{display:block;width:100%;min-width:0;height:52px;border:1px solid #b9cbea;border-radius:12px;padding:0 16px;font:inherit;font-size:17px;outline:none}
+  .search-panel{display:block;margin:0 0 14px;padding:0;background:transparent}
+  .search-field{position:relative}
+  .search-field svg{position:absolute;left:16px;top:50%;width:22px;height:22px;transform:translateY(-50%);color:var(--blue-d);pointer-events:none}
+  .search-panel input{display:block;width:100%;min-width:0;height:56px;border:1px solid #b9cbea;border-radius:14px;padding:0 16px 0 50px;font:inherit;font-size:17px;outline:none}
   .search-panel input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(31,79,184,.12)}
   .search-results{max-height:min(55vh,420px);overflow:auto;margin-top:6px}
   .search-result{display:block;width:100%;padding:10px;text-align:left;border:0;border-radius:10px;background:#fff;font:inherit;cursor:pointer}
@@ -51,6 +52,10 @@
   .search-result strong{display:block;color:var(--blue-d);font-size:14px}
   .search-result span{display:block;color:var(--muted);font-size:12px;margin-top:2px;line-height:1.4}
   .search-empty{padding:12px;color:var(--muted);font-size:13px}
+  .start-hero{text-align:center;padding:8px 4px 18px}
+  .start-hero .eyebrow{color:var(--blue);font-weight:700;font-size:14px;margin-bottom:8px}
+  .start-hero h1{color:var(--blue-d);font-size:clamp(27px,7vw,34px);line-height:1.2;letter-spacing:-1px;margin-bottom:10px}
+  .start-hero p{color:var(--muted);font-size:14px;line-height:1.6;word-break:keep-all}
 
   main{flex:1;overflow-y:auto;padding:16px 14px 14px;display:flex;flex-direction:column}
   .sheet{background:rgba(255,255,255,.72);backdrop-filter:blur(6px);border-radius:24px;padding:20px 12px 14px;box-shadow:var(--shadow);
@@ -133,13 +138,18 @@
   html.tablet .home-btn{width:54px;height:54px;top:90px;right:max(24px,calc(50% - 450px + 24px))}
   html.tablet .home-btn svg{width:26px;height:26px}
   html.tablet .home-btn::after{width:9px;height:9px;top:9px;right:10px}
-  html.tablet .search-panel{top:82px;left:max(36px,calc(50% - 450px));right:max(36px,calc(50% - 450px));padding:16px}
-  html.tablet .search-panel input{height:60px;font-size:19px;padding:0 20px}
+  html.tablet .search-panel{margin-bottom:20px}
+  html.tablet .search-panel input{height:64px;font-size:19px;padding:0 20px 0 56px}
+  html.tablet .search-field svg{left:18px;width:24px;height:24px}
   html.tablet main{padding:28px 36px 32px;max-width:900px;width:100%;margin:0 auto}
   html.tablet .sheet{padding:36px 30px 26px;border-radius:34px}
   html.tablet .title{margin:4px 0 26px;gap:12px}
   html.tablet .title .q{width:58px;height:58px}
   html.tablet .title span{font-size:30px;padding:8px 24px}
+  html.tablet .start-hero{padding:12px 8px 24px}
+  html.tablet .start-hero .eyebrow{font-size:18px;margin-bottom:12px}
+  html.tablet .start-hero h1{font-size:42px;margin-bottom:14px}
+  html.tablet .start-hero p{font-size:18px}
   html.tablet .list{gap:13px}
   html.tablet .row{border-radius:20px}
   html.tablet .row-head{padding:18px 22px;gap:16px}
@@ -170,20 +180,25 @@
   <header>
     <button class="icon-btn" id="backBtn" aria-label="뒤로가기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
     <div class="brand"><div class="logo" data-logo></div>우리들병원 대구</div>
-    <button class="icon-btn" id="searchBtn" aria-label="검색" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 20 20"/></svg></button>
     <button class="icon-btn" aria-label="메뉴" data-toast="메뉴 기능은 데모에서 지원하지 않아요"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
   </header>
-  <div class="search-panel" id="searchPanel" role="search">
-    <input id="searchInput" type="search" placeholder="예: 주차, 진료시간, MRI" aria-label="안내 내용 검색" autocomplete="off">
-    <div class="search-results" id="searchResults" aria-live="polite"></div>
-  </div>
   <button class="home-btn" id="homeBtn" aria-label="처음으로"><svg viewBox="0 0 24 24" fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round"><path d="M4 11 12 4l8 7v9H4z"/><path d="M10 20v-5h4v5"/></svg></button>
 
   <!-- 화면 1: 채팅방 메뉴 -->
   <main class="view start active" id="v-start">
     <div class="sheet">
-      <div class="grip"></div>
-      <div class="title" data-title></div>
+      <section class="start-hero" aria-labelledby="faqHeading">
+        <div class="eyebrow">환자·보호자 이용 안내</div>
+        <h1 id="faqHeading">자주 묻는 질문</h1>
+        <p>진료 예약부터 입원, 검사까지 필요한 안내를 찾아보세요.</p>
+      </section>
+      <div class="search-panel" id="searchPanel" role="search">
+        <div class="search-field">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 20 20"/></svg>
+          <input id="searchInput" type="search" placeholder="무엇이 궁금하신가요? 예: 주차, MRI" aria-label="안내 내용 검색" autocomplete="off">
+        </div>
+        <div class="search-results" id="searchResults" aria-live="polite"></div>
+      </div>
       <div class="list" id="startList"></div>
     </div>
     <div class="city" data-city></div>
@@ -459,21 +474,14 @@ const searchable = ['start','ward','surgery'].flatMap(view => DATA[view].map((it
 }));
 function renderSearch(){
   const q=searchInput.value.trim().toLocaleLowerCase();
-  if(!q){searchResults.innerHTML='<div class="search-empty">검색어를 입력하세요.</div>';return;}
+  if(!q){searchResults.innerHTML='';return;}
   const matches=searchable.filter(x=>x.text.toLocaleLowerCase().includes(q)).slice(0,30);
   searchResults.innerHTML=matches.length ? matches.map(x=>`<button class="search-result" data-search-view="${x.view}" data-search-index="${x.index}"><strong>${x.label}</strong><span>${x.text.slice(0,120)}${x.text.length>120?'…':''}</span></button>`).join('') : '<div class="search-empty">일치하는 안내가 없습니다.</div>';
 }
-document.getElementById('searchBtn').addEventListener('click',()=>{
-  const opening=!searchPanel.classList.contains('open');
-  searchPanel.classList.toggle('open',opening);
-  document.getElementById('searchBtn').setAttribute('aria-expanded',opening);
-  if(opening){renderSearch();searchInput.focus();} else {searchInput.value='';searchResults.innerHTML='';}
-});
 searchInput.addEventListener('input',renderSearch);
 searchResults.addEventListener('click',e=>{
   const result=e.target.closest('[data-search-view]'); if(!result)return;
   const {searchView:view,searchIndex:index}=result.dataset;
-  searchPanel.classList.remove('open');document.getElementById('searchBtn').setAttribute('aria-expanded','false');
   show(view);
   const row=document.querySelector(`#v-${view} .list`).children[Number(index)];
   if(row && !row.classList.contains('empty') && !row.dataset.go){
