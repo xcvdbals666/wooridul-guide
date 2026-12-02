@@ -93,6 +93,17 @@
   #v-surgery .content{flex-direction:column;align-items:stretch}
   #v-surgery .content .illu{order:-1;width:auto;height:150px;align-self:center;padding:0;border:0}
   #v-surgery .content .illu img,#v-surgery .content .illu svg{width:auto;height:100%}
+  /* 항목 안 소제목 카드 */
+  .content.grouped{background:none;padding:0;margin:0 6px 8px;gap:8px}
+  #v-surgery .content.grouped .illu{order:0;align-self:stretch;width:auto;height:170px;padding:10px 0;background:#fff;border-radius:12px;display:flex;justify-content:center}
+  .grp{background:#fff;border-radius:12px;padding:13px 15px}
+  .grp h4{color:var(--blue-d);font-size:15px;font-weight:800;letter-spacing:-.4px;margin-bottom:6px}
+  .grp p{font-size:13.5px;line-height:1.6;color:#222;letter-spacing:-.3px;word-break:keep-all}
+  .grp p+p{margin-top:6px}
+  .grp p{position:relative;padding-left:12px}
+  .grp p::before{content:"";position:absolute;left:0;top:.62em;width:5px;height:5px;background:var(--blue)}
+  .grp p b{color:var(--blue-d)}
+  .grp .sub{display:block;color:var(--muted);font-size:12.5px}
   .content{overflow:hidden}
   .content ul{min-width:0}
   .logo{overflow:hidden}
@@ -172,6 +183,13 @@
   html.tablet .content .illu.big{width:200px}
   html.tablet .content.left-illu .illu{padding-right:20px}
   html.tablet #v-surgery .content .illu{height:200px;padding:0}
+  html.tablet .content.grouped{margin:0 8px 10px;gap:12px;padding:0}
+  html.tablet #v-surgery .content.grouped .illu{height:230px;padding:15px 0}
+  html.tablet .grp{padding:20px 24px;border-radius:16px}
+  html.tablet .grp h4{font-size:19px;margin-bottom:10px}
+  html.tablet .grp p{font-size:17px;padding-left:16px}
+  html.tablet .grp p::before{width:6px;height:6px}
+  html.tablet .grp .sub{font-size:15.5px}
   html.tablet .foot{padding-top:28px}
   html.tablet .foot-btn{font-size:24px;padding:20px;border-radius:24px}
   html.tablet .foot-btn .logo{width:38px!important;height:38px!important}
@@ -237,6 +255,14 @@
    - 내용 미정 항목은 TODO 표시로 남겨둠
    =================================================================== */
 const TODO = '<span class="todo">내용 입력 필요</span>';
+
+/* 수술 후 안내에서 반복되는 문단 */
+const MEAL = '금식이 풀리면 미지근한 물부터 소량씩 복용하고 이후 복부 불편감이 없으면 죽 → 밥 순으로 식이 진행합니다.';
+const BREATH = {h:'호흡과 수술 후 증상', p:[
+  '수술 후 24~48시간 동안은 심호흡 및 기침을 주기적으로 자주 반복해 기관내 분비물을 자주 배출합니다.',
+  '마취 유도시 기관지 튜브 삽입으로 수술 후 목안이 아플 수 있고 침, 가래, 소량의 피가 묻어나올 수 있습니다.',
+  '수술 후 무통 주사 혹은 장기간 금식으로 구역감 및 오심증상이 있을 수 있습니다. 증상 발생 시 간호사에게 알려주세요.'
+]};
 
 const DATA = {
   start: [
@@ -334,51 +360,35 @@ const DATA = {
     {icon:'scalpel', label:'수술 후 안내사항', go:'surgery'},
   ],
   surgery: [
-    {icon:'scalpel', label:'수술 후 안내사항', illu:'doctors', leftIllu:true, items:[
-      '모든 수술은 수술 전 시간은 주치의 확인에 따라 대개 당일 결정되는 경우가 많으며, 수술 후에는 간호사가 보호자 번호로 연락드립니다.',
-      '수술 대기 장소는 없으며 병동 면회 시간 때 보호자는 환자 상태 확인이 가능합니다.'
+    {icon:'scalpel', label:'수술 후 안내사항', illu:'doctors', groups:[
+      {h:'수술 시간과 연락', p:['모든 수술은 수술 전 시간은 주치의 확인에 따라 대개 당일 결정되는 경우가 많으며, 수술 후에는 간호사가 보호자 번호로 연락드립니다.']},
+      {h:'보호자 대기', p:['수술 대기 장소는 없으며 병동 면회 시간 때 보호자는 환자 상태 확인이 가능합니다.']}
     ]},
-    {icon:'syringe', num:1, label:'시술 후 안내', illu:'bedrest', items:[
-      '치료 후 1시간 동안 침상안정 및 금식이 필요합니다.',
-      '금식이 끝나면 제한없이 식사를 하셔도 됩니다.',
-      {t:'시술 후 필요시 MRI 시행할 수 있습니다.', sub:'(신경성형술, 고주파치료 등 일부 제외)'},
-      '당일 퇴원 필요하신 경우 간호사실로 미리 알려주세요.'
+    {icon:'syringe', num:1, label:'시술 후 안내', illu:'bedrest', groups:[
+      {h:'침상 안정과 식사', p:['치료 후 <b>1시간</b> 동안 침상안정 및 금식이 필요합니다.', '금식이 끝나면 제한없이 식사를 하셔도 됩니다.']},
+      {h:'MRI 검사', p:[{t:'시술 후 필요시 MRI 시행할 수 있습니다.', sub:'(신경성형술, 고주파치료 등 일부 제외)'}]},
+      {h:'당일 퇴원', p:['당일 퇴원 필요하신 경우 간호사실로 미리 알려주세요.']}
     ]},
-    {icon:'spine', num:2, label:'수술 후 안내', small:'(허리 수술의 경우)', illu:'waist', items:[
-      '수술 후 4시간 동안 침상 안정이 필요합니다.',
-      '침상 안정 해지 후에는 반드시 보조기 착용 후 보행 합니다.',
-      '수술 후 8시간 동안 금식이 필요합니다.',
-      '금식이 풀리면 미지근한 물부터 소량씩 복용하고 이후 복부 불편감이 없으면 죽 → 밥 순으로 식이 진행합니다.',
-      '수술 후 24~48시간 동안은 심호흡 및 기침을 주기적으로 자주 반복해 기관내 분비물을 자주 배출합니다.',
-      '마취 유도시 기관지 튜브 삽입으로 수술 후 목안이 아플 수 있고 침, 가래, 소량의 피가 묻어나올 수 있습니다.',
-      '수술 후 무통 주사 혹은 장기간 금식으로 구역감 및 오심증상이 있을 수 있습니다. 증상 발생 시 간호사에게 알려주세요.'
+    {icon:'spine', num:2, label:'수술 후 안내', small:'(허리 수술의 경우)', illu:'waist', groups:[
+      {h:'침상 안정과 보행', p:['수술 후 <b>4시간</b> 동안 침상 안정이 필요합니다.', '침상 안정 해지 후에는 반드시 보조기 착용 후 보행 합니다.']},
+      {h:'금식과 식사', p:['수술 후 <b>8시간</b> 동안 금식이 필요합니다.', MEAL]},
+      BREATH
     ]},
-    {icon:'neck', num:3, label:'수술 후 안내', small:'(목 수술의 경우)', illu:'neck', items:[
-      '후방으로 접근 하는 경추 수술의 경우 귀 옆쪽부터 중간까지 수술 전날 피부준비를 병동에서 시행합니다.',
-      '수술 후 2시간 동안은 침상안정이 필요합니다.',
-      '침상 안정 해지 후에는 반드시 보조기 착용 후 보행 합니다.',
-      '수술 후 8시간 동안 금식이 필요합니다.',
-      '금식이 풀리면 미지근한 물부터 소량씩 복용하고 이후 복부 불편감이 없으면 죽 → 밥 순으로 식이 진행합니다.',
-      '수술 후 24~48시간 동안은 심호흡 및 기침을 주기적으로 자주 반복해 기관내 분비물을 자주 배출합니다.',
-      '마취 유도시 기관지 튜브 삽입으로 수술 후 목안이 아플 수 있고 침, 가래, 소량의 피가 묻어나올 수 있습니다.',
-      '수술 후 무통 주사 혹은 장기간 금식으로 구역감 및 오심증상이 있을 수 있습니다. 증상 발생 시 간호사에게 알려주세요.'
+    {icon:'neck', num:3, label:'수술 후 안내', small:'(목 수술의 경우)', illu:'neck', groups:[
+      {h:'수술 전 피부 준비', p:['후방으로 접근 하는 경추 수술의 경우 귀 옆쪽부터 중간까지 수술 전날 피부준비를 병동에서 시행합니다.']},
+      {h:'침상 안정과 보행', p:['수술 후 <b>2시간</b> 동안은 침상안정이 필요합니다.', '침상 안정 해지 후에는 반드시 보조기 착용 후 보행 합니다.']},
+      {h:'금식과 식사', p:['수술 후 <b>8시간</b> 동안 금식이 필요합니다.', MEAL]},
+      BREATH
     ]},
-    {icon:'fusion', num:4, label:'수술 후 안내', small:'(골 유합 및 나사 고정 수술을 한 경우)', illu:'fusion', items:[
-      '8시간 동안 침상 안정이 필요합니다.',
-      '침상 안정 해지 후에는 반드시 보조기 착용 후 보행합니다.',
-      {t:'수술 후 당일에는 금식, 수술 후 다음날부터 장음 청진 후 물 섭취가 가능합니다. 이후에는 미음 → 죽 → 밥 순으로 식이 진행합니다.', sub:'(일부 골 유합 및 나사고정 술 경우 가스가 나올 때까지 금식이 필요한 경우가 있습니다.)'},
-      '수술 후 24~48시간 동안은 심호흡 및 기침을 주기적으로 자주 반복해 기관내 분비물을 자주 배출합니다.',
-      '마취 유도시 기관지 튜브 삽입으로 수술 후 목안이 아플 수 있고 침, 가래, 소량의 피가 묻어나올 수 있습니다.',
-      '수술 후 무통 주사 혹은 장기간 금식으로 구역감 및 오심증상이 있을 수 있습니다. 증상 발생 시 간호사에게 알려주세요.'
+    {icon:'fusion', num:4, label:'수술 후 안내', small:'(골 유합 및 나사 고정 수술을 한 경우)', illu:'fusion', groups:[
+      {h:'침상 안정과 보행', p:['<b>8시간</b> 동안 침상 안정이 필요합니다.', '침상 안정 해지 후에는 반드시 보조기 착용 후 보행합니다.']},
+      {h:'금식과 식사', p:['수술 후 당일에는 금식, 수술 후 다음날부터 장음 청진 후 물 섭취가 가능합니다.', {t:'이후에는 미음 → 죽 → 밥 순으로 식이 진행합니다.', sub:'(일부 골 유합 및 나사고정 술 경우 가스가 나올 때까지 금식이 필요한 경우가 있습니다.)'}]},
+      BREATH
     ]},
-    {icon:'knee', num:5, label:'수술 후 안내', small:'(정형외과 수술을 한 경우)', illu:'knee', items:[
-      '주치의 확인 시까지 침상 안정을 해주세요.',
-      '특히 다리수술의 경우 보행이 필요한 경우 휠체어를 이용해 보행합니다.',
-      '수술 후 6시간 동안 금식이 필요합니다.',
-      '금식이 풀리면 미지근한 물부터 소량씩 복용하고 이후 복부 불편감이 없으면 죽 → 밥 순으로 식이 진행합니다.',
-      '수술 후 24~48시간 동안은 심호흡 및 기침을 주기적으로 자주 반복해 기관내 분비물을 자주 배출합니다.',
-      '마취 유도시 기관지 튜브 삽입으로 수술 후 목안이 아플 수 있고 침, 가래, 소량의 피가 묻어나올 수 있습니다.',
-      '수술 후 무통 주사 혹은 장기간 금식으로 구역감 및 오심증상이 있을 수 있습니다. 증상 발생 시 간호사에게 알려주세요.'
+    {icon:'knee', num:5, label:'수술 후 안내', small:'(정형외과 수술을 한 경우)', illu:'knee', groups:[
+      {h:'침상 안정과 이동', p:['주치의 확인 시까지 침상 안정을 해주세요.', '특히 다리수술의 경우 보행이 필요한 경우 휠체어를 이용해 보행합니다.']},
+      {h:'금식과 식사', p:['수술 후 <b>6시간</b> 동안 금식이 필요합니다.', MEAL]},
+      BREATH
     ]},
   ]
 };
@@ -441,6 +451,8 @@ window.addEventListener('resize', ()=>{ applyLayout(); fitLabels(); });
 
 /* ---------------- 렌더 ---------------- */
 function li(x){ return typeof x==='string' ? `<li>${x}</li>` : x.html ? `<li class="raw">${x.html}</li>` : `<li>${x.t}<span class="sub">${x.sub}</span></li>`; }
+function para(x){ return typeof x==='string' ? `<p>${x}</p>` : `<p>${x.t}<span class="sub">${x.sub}</span></p>`; }
+function grp(g){ return `<section class="grp"><h4>${g.h}</h4>${g.p.map(para).join('')}</section>`; }
 function row(it){
   const num = it.num ? `<span class="num">${it.num}</span>` : '';
   const small = it.small ? ` <small>${it.small}</small>` : '';
@@ -449,11 +461,13 @@ function row(it){
       <span class="label">${num}${it.label}${small}</span>${it.go?CHEV_R:CHEV_D}</button>`;
   if(it.go) return `<div class="row">${head}</div>`;
   // 내용 없는 항목(TODO만 있음)은 펼치지 않음
-  if(!it.items || it.items.every(x=>x===TODO))
+  if(!it.groups && (!it.items || it.items.every(x=>x===TODO)))
     return `<div class="row empty"><button class="row-head" data-toast="준비 중인 안내입니다">
       <span class="ic">${ICON[it.icon]||''}</span><span class="bar"></span>
       <span class="label">${num}${it.label}${small}</span></button></div>`;
   const illu = it.illu ? `<div class="illu${['visit','fusion','waist','neck'].includes(it.illu)?' big':''}">${ILLU[it.illu]}</div>` : '';
+  if(it.groups) return `<div class="row${it.open?' open':''}">${head}
+    <div class="row-body"><div><div class="content grouped">${illu}${it.groups.map(grp).join('')}</div></div></div></div>`;
   return `<div class="row${it.open?' open':''}${it.pinned?' pinned':''}">${head}
     <div class="row-body"><div><div class="content${it.leftIllu?' left-illu':''}"><ul>${it.items.map(li).join('')}</ul>${illu}</div></div></div></div>`;
 }
@@ -468,7 +482,8 @@ const searchPanel = document.getElementById('searchPanel');
 const searchInput = document.getElementById('searchInput');
 const searchResults = document.getElementById('searchResults');
 const searchable = ['start','ward','surgery'].flatMap(view => DATA[view].map((item,index) => {
-  const body = (item.items||[]).map(x => typeof x==='string' ? x : (x.t||'')+' '+(x.sub||'')+' '+(x.html||'' )).join(' ');
+  const flat = item.groups ? item.groups.flatMap(g=>[g.h,...g.p]) : (item.items||[]);
+  const body = flat.map(x => typeof x==='string' ? x : (x.t||'')+' '+(x.sub||'')+' '+(x.html||'' )).join(' ');
   const plain = `${item.label} ${item.small||''} ${body}`.replace(/<[^>]*>/g,' ').replace(/&nbsp;/g,' ').replace(/\s+/g,' ').trim();
   return {view,index,label:item.label,text:plain};
 }));
