@@ -160,6 +160,12 @@
   html.tablet .doc-tbl{font-size:17px}
   html.tablet .doc-tbl th,html.tablet .doc-tbl td{padding:10px 0}
   .nw{white-space:nowrap}
+  .ward-note{background:#fff;border-radius:14px;padding:14px 16px;margin:0 0 14px;font-size:16px;font-weight:600;color:#1b2a4a;line-height:1.7;text-align:center;word-break:keep-all}
+  .grp .tel-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+  .grp a.tel{display:inline-block;background:#0f5c96;color:#fff;font-weight:700;font-size:15px;padding:8px 12px;border-radius:10px;text-decoration:none;white-space:nowrap}
+  .grp a.tel:active{background:#0b4775}
+  html.tablet .ward-note{font-size:20px;padding:18px 22px;border-radius:18px;margin-bottom:20px}
+  html.tablet .grp a.tel{font-size:18px;padding:10px 16px}
   .row.empty .row-head{cursor:default}
   .row.empty .label{color:#888}
   .pill{display:inline-block;background:var(--blue-l);color:var(--blue);font-weight:700;padding:1px 10px;border-radius:999px;margin:2px 4px 0 0}
@@ -276,6 +282,7 @@
   <main class="view" id="v-ward">
     <div class="sheet">
       <div class="title" data-title></div>
+      <p class="ward-note">입원하신 곳은 우리들병원 간호통합병동 <span class="pill">6층 61병동</span></p>
       <div class="list" id="wardList"></div>
       <div class="foot"><button class="foot-btn" data-go="start"><span class="logo" data-logo style="width:28px;height:28px"></span>61병동</button></div>
     </div>
@@ -313,10 +320,8 @@ const BREATH = {h:'호흡과 수술 후 증상', p:[
    am/pm: 진료하는 요일만 적기 (예: '월수금'), 없으면 ''
    =================================================================== */
 const DOCTORS = [
-  {dept:'마취통증의학과', link:'https://daegu.wooridul.co.kr/appointment/clinic2', list:[
-    {name:'박찬홍 병원장', photo:'p1650940740', am:'월화수목', pm:''}
-  ]},
   {dept:'신경외과', link:'https://daegu.wooridul.co.kr/appointment/clinic1', list:[
+    {name:'박찬홍 병원장', photo:'p1650940740', am:'월화수목', pm:''},
     {name:'신용환', photo:'p1650941727', am:'화목',   pm:'월화목'},
     {name:'이신영', photo:'p1650947293', am:'화목',   pm:'월화목'},
     {name:'강민수', photo:'p1650947816', am:'월수금', pm:'수금'},
@@ -428,11 +433,8 @@ const DATA = {
     {icon:'bedplus', label:'입원 병동 안내 사항', go:'ward'},
   ],
   ward: [
-    {icon:'bed', label:'병동 및 연락처 안내', groups:[
-      {h:'입원 병동', p:['우리들병원 간호통합병동 <span class="pill">6층 61병동</span>']},
-      {h:'담당 간호사실 전화번호', p:['<span class="nw">☎ 212-3160 / ☎ 212-3161 / ☎ 212-3159</span>']}
-    ]},
-    {icon:'phone', label:'전화 문의 안내', groups:[
+    {icon:'phone', label:'연락처 및 전화문의 안내', groups:[
+      {h:'담당 간호사실 전화번호', p:[{html:'<div class="tel-list"><a class="tel" href="tel:053-212-3160">☎ 053-212-3160</a><a class="tel" href="tel:053-212-3161">☎ 053-212-3161</a><a class="tel" href="tel:053-212-3159">☎ 053-212-3159</a></div>'}]},
       {h:'환자 상태 문의', p:['면담은 주로 회진시간에 이루어지며 환자의 상태에 대한 전화문의는 할 수 없습니다.']},
       {h:'주치의 상담', p:['필요 시 간호사실에 문의 후 내원하여 주치의와 상담하시기 바랍니다.']}
     ]},
