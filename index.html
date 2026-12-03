@@ -121,6 +121,16 @@
   .tbl-note{font-size:12px;color:var(--muted);margin-top:6px}
   html.tablet .tbl{font-size:15px}
   html.tablet .tbl-note{font-size:14px}
+  /* 대표번호 카드 */
+  .call-card{margin-top:14px;background:#eaf3fd;border:1px solid #d3e3f6;border-radius:16px;padding:16px 16px 18px}
+  .call-card h2{font-size:17px;font-weight:800;color:#1b2a4a;letter-spacing:-.4px;margin-bottom:4px}
+  .call-card p{font-size:13.5px;color:var(--muted);margin-bottom:12px}
+  .call-btn{display:inline-block;background:#0f5c96;color:#fff;font-weight:700;font-size:15px;padding:11px 16px;border-radius:10px;text-decoration:none}
+  .call-btn:active{background:#0b4775}
+  html.tablet .call-card{margin-top:20px;padding:22px 24px 24px;border-radius:20px}
+  html.tablet .call-card h2{font-size:22px}
+  html.tablet .call-card p{font-size:17px;margin-bottom:16px}
+  html.tablet .call-btn{font-size:19px;padding:14px 22px;border-radius:12px}
   /* 의료진 카드 */
   .doc-dept{display:flex;justify-content:space-between;align-items:baseline;margin:16px 2px 8px}
   .doc-dept h4{font-size:16px;font-weight:800;color:#1b2a4a;letter-spacing:-.4px}
@@ -244,6 +254,11 @@
         <div class="search-results" id="searchResults" aria-live="polite"></div>
       </div>
       <div class="list" id="startList"></div>
+      <section class="call-card" aria-labelledby="callHeading">
+        <h2 id="callHeading">대표번호</h2>
+        <p>전화로 대구 우리들병원에 문의하세요.</p>
+        <a class="call-btn" href="tel:053-212-3000">☎ 053-212-3000 전화하기</a>
+      </section>
     </div>
     <div class="city" data-city></div>
   </main>
@@ -340,7 +355,8 @@ const DATA = {
       '대기 인원에 따라 접수가 일찍 마감될 수 있습니다.',
       {t:'예약 방법', sub:'대표전화 <a href="tel:053-212-3000">053-212-3000</a> / 3층 원무팀 방문 / 카카오톡 채널 @우리들병원대구'},
       '예약 환자는 예약 시간 10분 전까지 도착해주세요.',
-      {t:'초진·재진 접수', sub:'3층 원무팀 · 신분증 지참<br>초진 환자는 증상 설문지 작성, 의료급여 환자는 진료의뢰서 지참'}
+      {t:'초진·재진 접수', sub:'3층 원무팀 · 신분증 지참<br>초진 환자는 증상 설문지 작성, 의료급여 환자는 진료의뢰서 지참'},
+      {html: doctorsHtml()}
     ]},
     {icon:'bedplus', label:'입원 및 퇴원 절차 안내', items:[
       {t:'입원 절차', sub:'① 담당 의사 진료 후 입원 여부 결정<br>② 원무팀 입원 창구에서 약정서·동의서 작성<br>③ 병실 배정 후 해당 병동 간호사실 안내에 따라 입실'},
@@ -352,11 +368,6 @@ const DATA = {
       {t:'주차장 위치 및 요금', sub:'지하 2층 주차장<br>최초 30분 1,000원 / 이후 10분당 300원 / 1일 최대 10,000원'},
       {t:'무료 주차', sub:'입원·수술·퇴원 : 당일 무료<br>검사·영상·치료 : 당일 최대 3시간<br>면회·일반 방문 : 당일 최대 1시간'},
       '검사·영상 방문 시 진료 영수증을 제시해주세요. 영수증과 무료권은 발급 당일만 사용 가능합니다.'
-    ]},
-    {icon:'phone', label:'진료과별 전화번호 안내', items:[
-      {t:'대표전화 (예약·변경·문의)', sub:'<a href="tel:053-212-3000">053-212-3000</a>'},
-      {t:'61병동 간호사실', sub:'<span class="nw">☎ 212-3160 / ☎ 212-3161 / ☎ 212-3159</span>'},
-      {html: doctorsHtml()}
     ]},
     {icon:'shield', label:'비급여 및 제증명(진단서 등) 안내', items:[
       {t:'비급여 비용 조회', sub:'병원 홈페이지 비급여 안내에서 행위·치료재료·약제·제증명 수수료를 항목명으로 조회할 수 있습니다. 본인 적용 비용은 진료 시 확인해주세요.<br><a href="https://daegu.wooridul.co.kr/guide/non-medifee" target="_blank" rel="noopener">비급여 항목 조회 바로가기 ›</a>'},
