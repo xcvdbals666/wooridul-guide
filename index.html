@@ -55,7 +55,7 @@
   .start-hero{text-align:center;padding:8px 4px 18px}
   .start-hero .eyebrow{color:var(--blue);font-weight:700;font-size:14px;margin-bottom:8px}
   .start-hero h1{color:var(--blue-d);font-size:clamp(27px,7vw,34px);line-height:1.2;letter-spacing:-1px;margin-bottom:10px}
-  .start-hero p{color:var(--muted);font-size:14px;line-height:1.6;word-break:keep-all}
+  .start-hero p{color:var(--muted);font-size:15px;line-height:1.6;word-break:keep-all}
 
   main{flex:1;overflow-y:auto;padding:16px 14px 14px;display:flex;flex-direction:column}
   .sheet{background:rgba(255,255,255,.72);backdrop-filter:blur(6px);border-radius:24px;padding:20px 12px 14px;box-shadow:var(--shadow);
@@ -72,7 +72,7 @@
   .row-head .ic{width:30px;height:30px;flex-shrink:0;color:var(--blue-d);display:flex;align-items:center;justify-content:center}
   .row-head .ic svg{width:26px;height:26px}
   .row-head .bar{width:1.5px;height:20px;background:#9fb4d8;flex-shrink:0}
-  .row-head .label{flex:1;min-width:0;white-space:nowrap;overflow:hidden;font-weight:700;font-size:15.5px;letter-spacing:-.4px;line-height:1.35}
+  .row-head .label{flex:1;min-width:0;white-space:nowrap;overflow:hidden;font-weight:700;font-size:16.5px;letter-spacing:-.4px;line-height:1.35}
   .row-head .label small{font-weight:500;font-size:.84em;color:#333;letter-spacing:-.6px}
   .num{display:inline-flex;align-items:center;justify-content:center;min-width:1.5em;height:1.5em;border-radius:50%;background:var(--blue);color:#fff;font-size:.84em;font-weight:800;margin-right:5px;vertical-align:.05em}
   .chev{width:18px;height:18px;color:#555;flex-shrink:0;transition:transform .25s}
@@ -94,16 +94,24 @@
   #v-surgery .content .illu{order:-1;width:auto;height:150px;align-self:center;padding:0;border:0}
   #v-surgery .content .illu img,#v-surgery .content .illu svg{width:auto;height:100%}
   /* 항목 안 소제목 카드 */
-  .content.grouped{background:none;padding:0;margin:0 6px 8px;gap:8px}
-  #v-surgery .content.grouped .illu{order:0;align-self:stretch;width:auto;height:170px;padding:10px 0;background:#fff;border-radius:12px;display:flex;justify-content:center}
+  .content.grouped{background:none;padding:0;margin:0 6px 8px;gap:8px;flex-direction:column;align-items:stretch}
+  #v-surgery .content.grouped .illu{order:0;align-self:stretch;width:auto;height:160px;padding:0;margin:2px 0 12px;display:flex;justify-content:center}
   .grp{background:#fff;border-radius:12px;padding:13px 15px}
-  .grp h4{color:var(--blue-d);font-size:15px;font-weight:800;letter-spacing:-.4px;margin-bottom:6px}
-  .grp p{font-size:13.5px;line-height:1.6;color:#222;letter-spacing:-.3px;word-break:keep-all}
+  .grp h4{color:var(--blue-d);font-size:16.5px;font-weight:800;letter-spacing:-.4px;margin-bottom:6px}
+  .grp p{font-size:15px;line-height:1.65;color:#222;letter-spacing:-.3px;word-break:keep-all}
   .grp p+p{margin-top:6px}
   .grp p{position:relative;padding-left:12px}
   .grp p::before{content:"";position:absolute;left:0;top:.62em;width:5px;height:5px;background:var(--blue)}
   .grp p b{color:var(--blue-d)}
-  .grp .sub{display:block;color:var(--muted);font-size:12.5px}
+  .grp .sub{display:block;color:var(--muted);font-size:14px}
+  .grp.steps p{padding-left:0}
+  .grp.steps p::before{display:none}
+  .grp-raw{margin-top:6px}
+  .grp-raw .doc-dept:first-child{margin-top:4px}
+  .grp.with-illu{display:flex;align-items:center;gap:12px}
+  .grp.with-illu .grp-body{flex:1;min-width:0}
+  .grp.with-illu .illu{width:clamp(90px,30%,130px);flex-shrink:0}
+  .grp.with-illu .illu img{width:100%;height:auto;display:block}
   .content{overflow:hidden}
   .content ul{min-width:0}
   .logo{overflow:hidden}
@@ -118,14 +126,14 @@
   .tbl th{background:var(--blue-l);color:var(--blue-d);font-weight:700;padding:6px 4px}
   .tbl td{border-bottom:1px solid #e3eaf6;padding:5px 4px;white-space:nowrap}
   .tbl td[rowspan]{background:var(--blue-ll);font-weight:700}
-  .tbl-note{font-size:12px;color:var(--muted);margin-top:6px}
+  .tbl-note{font-size:13.5px;color:var(--muted);margin-top:6px}
   html.tablet .tbl{font-size:15px}
-  html.tablet .tbl-note{font-size:14px}
+  html.tablet .tbl-note{font-size:16px}
   /* 대표번호 카드 */
   .call-card{margin-top:14px;background:#eaf3fd;border:1px solid #d3e3f6;border-radius:16px;padding:16px 16px 18px}
-  .call-card h2{font-size:17px;font-weight:800;color:#1b2a4a;letter-spacing:-.4px;margin-bottom:4px}
-  .call-card p{font-size:13.5px;color:var(--muted);margin-bottom:12px}
-  .call-btn{display:inline-block;background:#0f5c96;color:#fff;font-weight:700;font-size:15px;padding:11px 16px;border-radius:10px;text-decoration:none}
+  .call-card h2{font-size:18px;font-weight:800;color:#1b2a4a;letter-spacing:-.4px;margin-bottom:4px}
+  .call-card p{font-size:15px;color:var(--muted);margin-bottom:12px}
+  .call-btn{display:inline-block;background:#0f5c96;color:#fff;font-weight:700;font-size:16px;padding:11px 16px;border-radius:10px;text-decoration:none}
   .call-btn:active{background:#0b4775}
   html.tablet .call-card{margin-top:20px;padding:22px 24px 24px;border-radius:20px}
   html.tablet .call-card h2{font-size:22px}
@@ -133,13 +141,13 @@
   html.tablet .call-btn{font-size:19px;padding:14px 22px;border-radius:12px}
   /* 의료진 카드 */
   .doc-dept{display:flex;justify-content:space-between;align-items:baseline;margin:16px 2px 8px}
-  .doc-dept h4{font-size:16px;font-weight:800;color:#1b2a4a;letter-spacing:-.4px}
-  .content .doc-dept a{font-size:12.5px;font-weight:500;text-decoration:underline;text-underline-offset:3px}
+  .doc-dept h4{font-size:16.5px;font-weight:800;color:#1b2a4a;letter-spacing:-.4px}
+  .content .doc-dept a{font-size:13.5px;font-weight:500;text-decoration:underline;text-underline-offset:3px}
   .doc-card{border:1px solid #dbe5f4;border-radius:14px;padding:12px;margin-bottom:10px;background:#fff}
   .doc-head{display:flex;align-items:center;gap:14px;margin-bottom:10px}
   .doc-photo{width:56px;height:56px;border-radius:12px;object-fit:cover;background:#f4f4f4;flex-shrink:0}
-  .doc-head strong{font-size:17px;font-weight:800;color:#1b2a4a;letter-spacing:-.4px}
-  .doc-tbl{width:100%;border-collapse:collapse;table-layout:fixed;font-size:12.5px;text-align:center}
+  .doc-head strong{font-size:18px;font-weight:800;color:#1b2a4a;letter-spacing:-.4px}
+  .doc-tbl{width:100%;border-collapse:collapse;table-layout:fixed;font-size:13.5px;text-align:center}
   .doc-tbl th{background:var(--blue-ll);color:#1b2a4a;font-weight:700;padding:7px 0}
   .doc-tbl thead th:first-child,.doc-tbl tbody th{width:22%}
   .doc-tbl td{padding:7px 0;border-top:1px solid #e3eaf6;color:#9aa3b2}
@@ -149,7 +157,7 @@
   html.tablet .doc-card{padding:18px;border-radius:18px;margin-bottom:14px}
   html.tablet .doc-photo{width:76px;height:76px;border-radius:16px}
   html.tablet .doc-head strong{font-size:22px}
-  html.tablet .doc-tbl{font-size:16px}
+  html.tablet .doc-tbl{font-size:17px}
   html.tablet .doc-tbl th,html.tablet .doc-tbl td{padding:10px 0}
   .nw{white-space:nowrap}
   .row.empty .row-head{cursor:default}
@@ -202,7 +210,7 @@
   html.tablet .row-head .ic{width:42px;height:42px}
   html.tablet .row-head .ic svg{width:36px;height:36px}
   html.tablet .row-head .bar{height:28px;width:2px}
-  html.tablet .row-head .label{font-size:20px}
+  html.tablet .row-head .label{font-size:21px}
   html.tablet .chev{width:24px;height:24px}
   html.tablet .content{margin:0 8px 8px;padding:22px 26px;gap:24px;border-radius:16px}
   html.tablet .content ul{gap:10px}
@@ -214,12 +222,13 @@
   html.tablet .content.left-illu .illu{padding-right:20px}
   html.tablet #v-surgery .content .illu{height:200px;padding:0}
   html.tablet .content.grouped{margin:0 8px 10px;gap:12px;padding:0}
-  html.tablet #v-surgery .content.grouped .illu{height:230px;padding:15px 0}
+  html.tablet #v-surgery .content.grouped .illu{height:220px;padding:0;margin:4px 0 16px}
   html.tablet .grp{padding:20px 24px;border-radius:16px}
-  html.tablet .grp h4{font-size:19px;margin-bottom:10px}
-  html.tablet .grp p{font-size:17px;padding-left:16px}
+  html.tablet .grp h4{font-size:21px;margin-bottom:10px}
+  html.tablet .grp p{font-size:18.5px;padding-left:16px}
   html.tablet .grp p::before{width:6px;height:6px}
-  html.tablet .grp .sub{font-size:15.5px}
+  html.tablet .grp .sub{font-size:17px}
+  html.tablet .grp.with-illu .illu{width:200px}
   html.tablet .foot{padding-top:28px}
   html.tablet .foot-btn{font-size:24px;padding:20px;border-radius:24px}
   html.tablet .foot-btn .logo{width:38px!important;height:38px!important}
@@ -341,80 +350,122 @@ function doctorsHtml(){
   const card = d => `<div class="doc-card"><div class="doc-head"><img class="doc-photo" src="${DOC_PHOTO[d.photo]}" alt=""><strong>${d.name}</strong></div>
 <table class="doc-tbl"><thead><tr><th>구분</th>${days.map(x=>`<th>${x}</th>`).join('')}</tr></thead>
 <tbody><tr><th>오전</th>${cells(d.am)}</tr><tr><th>오후</th>${cells(d.pm)}</tr></tbody></table></div>`;
-  return `<div class="tbl-title">의료진 진료 일정 (평일)</div>` +
+  return '' +
     DOCTORS.map(g => `<div class="doc-dept"><h4>${g.dept}</h4><a href="${g.link}" target="_blank" rel="noopener">공식 진료표</a></div>${g.list.map(card).join('')}`).join('') +
     `<div class="tbl-note">※ 평일 진료 일정입니다. 일정은 변경될 수 있으니 내원 전 확인해 주세요.<br><a href="https://daegu.wooridul.co.kr/appointment/clinic5" target="_blank" rel="noopener">토요일 진료 및 휴진 확인 ›</a></div>`;
 }
 
 const DATA = {
   start: [
-    {icon:'clock', label:'진료시간 안내', items:[
-      {t:'평일 (월~금)', sub:'진료 09:30 ~ 18:00 / 접수 09:00 ~ 17:30<br>오전 접수 마감 12:30, 오후 진료 14:00 시작'},
-      {t:'토요일', sub:'진료 09:00 ~ 13:00 / 접수 09:00 ~ 12:30'},
-      '일요일·공휴일은 휴진입니다.',
-      '대기 인원에 따라 접수가 일찍 마감될 수 있습니다.',
-      {t:'예약 방법', sub:'대표전화 <a href="tel:053-212-3000">053-212-3000</a> / 3층 원무팀 방문 / 카카오톡 채널 @우리들병원대구'},
-      '예약 환자는 예약 시간 10분 전까지 도착해주세요.',
-      {t:'초진·재진 접수', sub:'3층 원무팀 · 신분증 지참<br>초진 환자는 증상 설문지 작성, 의료급여 환자는 진료의뢰서 지참'},
-      {html: doctorsHtml()}
+    {icon:'clock', label:'진료시간 안내', groups:[
+      {h:'진료 시간', p:[
+        {t:'평일 (월~금)', sub:'진료 09:30 ~ 18:00 / 접수 09:00 ~ 17:30<br>오전 접수 마감 12:30, 오후 진료 14:00 시작'},
+        {t:'토요일', sub:'진료 09:00 ~ 13:00 / 접수 09:00 ~ 12:30'},
+        '일요일·공휴일은 휴진입니다.',
+        '대기 인원에 따라 접수가 일찍 마감될 수 있습니다.'
+      ]},
+      {h:'예약 방법', p:[
+        '대표전화 <a href="tel:053-212-3000">053-212-3000</a> / 3층 원무팀 방문 / 카카오톡 채널 @우리들병원대구',
+        '예약 환자는 예약 시간 10분 전까지 도착해주세요.'
+      ]},
+      {h:'초진·재진 접수', p:[
+        '3층 원무팀 · 신분증 지참',
+        '초진 환자는 증상 설문지 작성, 의료급여 환자는 진료의뢰서 지참'
+      ]},
+      {h:'의료진 진료 일정 (평일)', p:[{html: doctorsHtml()}]}
     ]},
-    {icon:'bedplus', label:'입원 및 퇴원 절차 안내', items:[
-      {t:'입원 절차', sub:'① 담당 의사 진료 후 입원 여부 결정<br>② 원무팀 입원 창구에서 약정서·동의서 작성<br>③ 병실 배정 후 해당 병동 간호사실 안내에 따라 입실'},
-      {t:'퇴원 절차', sub:'① 담당 의사와 퇴원일 결정, 퇴원 후 주의사항 안내<br>② 원무팀 계산 안내 후 퇴원 창구에서 수납 및 신청 서류 수령<br>③ 퇴원약 수령 후 귀가'},
-      '서류가 필요하면 퇴원 1~2일 전 병동 간호사에게 필요한 서류, 제출처, 매수를 알려주세요.'
+    {icon:'bedplus', label:'입원 및 퇴원 절차 안내', groups:[
+      {h:'입원 절차', steps:true, p:[
+        '① 담당 의사 진료 후 입원 여부 결정',
+        '② 원무팀 입원 창구에서 약정서·동의서 작성',
+        '③ 병실 배정 후 해당 병동 간호사실 안내에 따라 입실'
+      ]},
+      {h:'퇴원 절차', steps:true, p:[
+        '① 담당 의사와 퇴원일 결정, 퇴원 후 주의사항 안내',
+        '② 원무팀 계산 안내 후 퇴원 창구에서 수납 및 신청 서류 수령',
+        '③ 퇴원약 수령 후 귀가'
+      ]},
+      {h:'퇴원 서류', p:['서류가 필요하면 퇴원 1~2일 전 병동 간호사에게 필요한 서류, 제출처, 매수를 알려주세요.']}
     ]},
-    {icon:'car', label:'주차 및 오시는 길 안내', items:[
-      {t:'주소', sub:'대구광역시 중구 국채보상로 648<br>(대구시청 앞, 국채보상운동기념공원 옆)'},
-      {t:'주차장 위치 및 요금', sub:'지하 2층 주차장<br>최초 30분 1,000원 / 이후 10분당 300원 / 1일 최대 10,000원'},
-      {t:'무료 주차', sub:'입원·수술·퇴원 : 당일 무료<br>검사·영상·치료 : 당일 최대 3시간<br>면회·일반 방문 : 당일 최대 1시간'},
-      '검사·영상 방문 시 진료 영수증을 제시해주세요. 영수증과 무료권은 발급 당일만 사용 가능합니다.'
+    {icon:'car', label:'주차 및 오시는 길 안내', groups:[
+      {h:'주소', p:[{t:'대구광역시 중구 국채보상로 648', sub:'(대구시청 앞, 국채보상운동기념공원 옆)'}]},
+      {h:'주차장 위치 및 요금', p:[
+        '지하 2층 주차장',
+        '최초 30분 1,000원 / 이후 10분당 300원 / 1일 최대 10,000원'
+      ]},
+      {h:'무료 주차', p:[
+        '입원·수술·퇴원 : 당일 무료',
+        '검사·영상·치료 : 당일 최대 3시간',
+        '면회·일반 방문 : 당일 최대 1시간',
+        '검사·영상 방문 시 진료 영수증을 제시해주세요. 영수증과 무료권은 발급 당일만 사용 가능합니다.'
+      ]}
     ]},
-    {icon:'shield', label:'비급여 및 제증명(진단서 등) 안내', items:[
-      {t:'비급여 비용 조회', sub:'병원 홈페이지 비급여 안내에서 행위·치료재료·약제·제증명 수수료를 항목명으로 조회할 수 있습니다. 본인 적용 비용은 진료 시 확인해주세요.<br><a href="https://daegu.wooridul.co.kr/guide/non-medifee" target="_blank" rel="noopener">비급여 항목 조회 바로가기 ›</a>'},
-      {t:'진단서·증명서 발급', sub:'원무팀 접수 → 외래 신청 → 발급 창구 수령 → 원무팀 수납<br>처음 발급 시에는 담당 의사의 진료가 필요합니다.'},
-      {t:'의무기록 사본 (가족·대리인)', sub:'본인은 신분 확인 후 발급되며, 가족·대리인은 환자와의 관계와 신청 사유에 따라 구비서류가 다릅니다. 방문 전 확인해주세요.<br><a href="https://daegu.wooridul.co.kr/guide/document" target="_blank" rel="noopener">제증명 구비서류 안내 바로가기 ›</a>'},
-      '입원 중 서류 발급은 [입원 병동 안내 사항 → 진단서·소견서 발급 안내]를 확인해주세요.'
+    {icon:'shield', label:'비급여 및 제증명(진단서 등) 안내', groups:[
+      {h:'비급여 비용 조회', p:[
+        '병원 홈페이지 비급여 안내에서 행위·치료재료·약제·제증명 수수료를 항목명으로 조회할 수 있습니다. 본인 적용 비용은 진료 시 확인해주세요.',
+        {html:'<a href="https://daegu.wooridul.co.kr/guide/non-medifee" target="_blank" rel="noopener">비급여 항목 조회 바로가기 ›</a>'}
+      ]},
+      {h:'진단서·증명서 발급', p:[
+        '원무팀 접수 → 외래 신청 → 발급 창구 수령 → 원무팀 수납',
+        '처음 발급 시에는 담당 의사의 진료가 필요합니다.'
+      ]},
+      {h:'의무기록 사본 (가족·대리인)', p:[
+        '본인은 신분 확인 후 발급되며, 가족·대리인은 환자와의 관계와 신청 사유에 따라 구비서류가 다릅니다. 방문 전 확인해주세요.',
+        {html:'<a href="https://daegu.wooridul.co.kr/guide/document" target="_blank" rel="noopener">제증명 구비서류 안내 바로가기 ›</a>'}
+      ]},
+      {h:'입원 중 서류 발급', p:['입원 중 서류 발급은 [입원 병동 안내 사항 → 진단서·소견서 발급 안내]를 확인해주세요.']}
     ]},
-    {icon:'bed', label:'병동 층별 안내', items:[
-      {t:'6층 61병동', sub:'601 ~ 609호 · 간호·간병통합'},
-      {t:'6층 62병동', sub:'610 ~ 616호 · 간호·간병통합'},
-      {t:'7층', sub:'702 ~ 711호 · 일반 입원실'},
-      {t:'8층', sub:'801 ~ 808호 · 간호·간병통합'},
-      {t:'간호·간병통합서비스란?', sub:'간호 인력이 병실에서 환자를 돌보므로 가족이나 개인 간병인이 상주하지 않아도 됩니다. 병상과 병실 배정은 입원 절차 중 확인합니다.'},
-      '면회 시 손 위생과 병동 감염관리 안내를 지켜주세요.'
+    {icon:'bed', label:'병동 층별 안내', groups:[
+      {h:'층별 병동', p:[
+        '<b>6층 61병동</b> · 601 ~ 609호 · 간호·간병통합',
+        '<b>6층 62병동</b> · 610 ~ 616호 · 간호·간병통합',
+        '<b>7층</b> · 702 ~ 711호 · 일반 입원실',
+        '<b>8층</b> · 801 ~ 808호 · 간호·간병통합'
+      ]},
+      {h:'간호·간병통합서비스란?', p:['간호 인력이 병실에서 환자를 돌보므로 가족이나 개인 간병인이 상주하지 않아도 됩니다. 병상과 병실 배정은 입원 절차 중 확인합니다.']},
+      {h:'면회 시 유의사항', p:['면회 시 손 위생과 병동 감염관리 안내를 지켜주세요.']}
     ]},
     {icon:'bedplus', label:'입원 병동 안내 사항', go:'ward'},
   ],
   ward: [
-    {icon:'bed', label:'병동 및 연락처 안내', items:[
-      '입원하신 곳은 우리들병원 간호통합병동<br><span class="pill">6층 61병동</span>',
-      {t:'담당 간호사실 전화번호', sub:'<span class="nw">☎ 212-3160 / ☎ 212-3161 / ☎ 212-3159</span>'}
+    {icon:'bed', label:'병동 및 연락처 안내', groups:[
+      {h:'입원 병동', p:['우리들병원 간호통합병동 <span class="pill">6층 61병동</span>']},
+      {h:'담당 간호사실 전화번호', p:['<span class="nw">☎ 212-3160 / ☎ 212-3161 / ☎ 212-3159</span>']}
     ]},
-    {icon:'phone', label:'전화 문의 안내', items:[
-      '면담은 주로 회진시간에 이루어지며 환자의 상태에 대한 전화문의는 할 수 없습니다.',
-      '필요 시 간호사실에 문의 후 내원하여 주치의와 상담하시기 바랍니다.'
+    {icon:'phone', label:'전화 문의 안내', groups:[
+      {h:'환자 상태 문의', p:['면담은 주로 회진시간에 이루어지며 환자의 상태에 대한 전화문의는 할 수 없습니다.']},
+      {h:'주치의 상담', p:['필요 시 간호사실에 문의 후 내원하여 주치의와 상담하시기 바랍니다.']}
     ]},
-    {icon:'clock', label:'면회 안내', illu:'visit', items:[
-      {t:'면회 시간', sub:'<span class="nw">- 평일/토요일 : 오후 18:00 ~ 20:00</span><br><span class="nw">- 공휴일/일요일 : 오전 10:00 ~ 12:00 /</span><br><span class="nw" style="padding-left:7.2em">오후 18:00 ~ 20:00</span>'},
-      '면회는 1명만 가능하며 병실 내 취식은 금지 부탁드립니다.'
+    {icon:'clock', label:'면회 안내', groups:[
+      {h:'면회 시간', illu:'visit', p:[
+        {t:'평일/토요일', sub:'오후 18:00 ~ 20:00'},
+        {t:'공휴일/일요일', sub:'오전 10:00 ~ 12:00<br>오후 18:00 ~ 20:00'}
+      ]},
+      {h:'면회 수칙', p:['면회는 1명만 가능하며 병실 내 취식은 금지 부탁드립니다.']}
     ]},
-    {icon:'car',   label:'주차 안내', items:[
-      '입원 시 무료주차 5일권이 발급되며 원무과에서 등록해주세요.',
-      '이후 방문객 1시간 무료주차는 병동 간호사에게 요청 가능합니다.'
+    {icon:'car', label:'주차 안내', groups:[
+      {h:'입원 환자', p:['입원 시 무료주차 5일권이 발급되며 원무과에서 등록해주세요.']},
+      {h:'방문객', p:['이후 방문객 1시간 무료주차는 병동 간호사에게 요청 가능합니다.']}
     ]},
-    {icon:'clip',  label:'입원 준비물 안내', items:[
-      {t:'입원 준비물', sub:'세면도구(통합병동 세발 필요 시 샴푸 지참), 수건 3~4장, 편안한 신발(실내화), 속옷, 물티슈, 화장지, 물컵, 물통, 빨대, 충전기 등'}
+    {icon:'clip', label:'입원 준비물 안내', groups:[
+      {h:'입원 준비물', p:[
+        '세면도구 (통합병동 세발 필요 시 샴푸 지참)',
+        '수건 3~4장',
+        '편안한 신발 (실내화)',
+        '속옷',
+        '물티슈, 화장지',
+        '물컵, 물통, 빨대',
+        '충전기 등'
+      ]},
+      {h:'복용 약물', p:['환자가 평소 복용하던 자가 약은 <b>필수 지참</b>입니다.']}
     ]},
-    {icon:'pill',  label:'복용 약물 안내', items:[
-      '환자가 평소 복용하던 자가 약은 <b>필수 지참</b>입니다.'
+    {icon:'doc', label:'진단서·소견서 발급 안내', groups:[
+      {h:'신청 방법', p:['각종 진단서 및 소견서 등의 서류는 입원 시, 또는 퇴원 2~3일 전 간호사실에 의무기록 발급신청서를 제출하여 신청하고 원무과에서 발급 받습니다.']},
+      {h:'당일 발급이 어려울 때', p:['당일 발급 불가 시, 원무과에서 추후 Fax나 우편으로 처리해 드립니다.']}
     ]},
-    {icon:'doc',   label:'진단서·소견서 발급 안내', items:[
-      '각종 진단서 및 소견서 등의 서류는 입원 시, 또는 퇴원 2~3일 전 간호사실에 의무기록 발급신청서를 제출하여 신청하고 원무과에서 발급 받습니다.',
-      '당일 발급 불가 시, 원무과에서 추후 Fax나 우편으로 처리해 드립니다.'
-    ]},
-    {icon:'calc',  label:'중간계산 안내', items:[
-      '장기 입원으로 중간계산을 원하시면 담당 간호사에게 문의해주세요.',
-      {t:'신청 가능 요일', sub:'화, 수, 목'}
+    {icon:'calc', label:'중간계산 안내', groups:[
+      {h:'신청 방법', p:['장기 입원으로 중간계산을 원하시면 담당 간호사에게 문의해주세요.']},
+      {h:'신청 가능 요일', p:['화, 수, 목']}
     ]},
     {icon:'scalpel', label:'수술 후 안내사항', go:'surgery'},
   ],
@@ -510,8 +561,12 @@ window.addEventListener('resize', ()=>{ applyLayout(); fitLabels(); });
 
 /* ---------------- 렌더 ---------------- */
 function li(x){ return typeof x==='string' ? `<li>${x}</li>` : x.html ? `<li class="raw">${x.html}</li>` : `<li>${x.t}<span class="sub">${x.sub}</span></li>`; }
-function para(x){ return typeof x==='string' ? `<p>${x}</p>` : `<p>${x.t}<span class="sub">${x.sub}</span></p>`; }
-function grp(g){ return `<section class="grp"><h4>${g.h}</h4>${g.p.map(para).join('')}</section>`; }
+function para(x){ return typeof x==='string' ? `<p>${x}</p>` : x.html ? `<div class="grp-raw">${x.html}</div>` : `<p>${x.t}<span class="sub">${x.sub}</span></p>`; }
+function grp(g, top=''){
+  const body = `<h4>${g.h}</h4>${g.p.map(para).join('')}`;
+  if(g.illu) return `<section class="grp with-illu"><div class="grp-body">${body}</div><div class="illu">${ILLU[g.illu]}</div></section>`;
+  return `<section class="grp${g.steps?' steps':''}">${top}${body}</section>`;
+}
 function row(it){
   const num = it.num ? `<span class="num">${it.num}</span>` : '';
   const small = it.small ? ` <small>${it.small}</small>` : '';
@@ -526,7 +581,7 @@ function row(it){
       <span class="label">${num}${it.label}${small}</span></button></div>`;
   const illu = it.illu ? `<div class="illu${['visit','fusion','waist','neck'].includes(it.illu)?' big':''}">${ILLU[it.illu]}</div>` : '';
   if(it.groups) return `<div class="row${it.open?' open':''}">${head}
-    <div class="row-body"><div><div class="content grouped">${illu}${it.groups.map(grp).join('')}</div></div></div></div>`;
+    <div class="row-body"><div><div class="content grouped">${it.groups.map((g,i)=>grp(g, i===0 ? illu : '')).join('')}</div></div></div></div>`;
   return `<div class="row${it.open?' open':''}${it.pinned?' pinned':''}">${head}
     <div class="row-body"><div><div class="content${it.leftIllu?' left-illu':''}"><ul>${it.items.map(li).join('')}</ul>${illu}</div></div></div></div>`;
 }
