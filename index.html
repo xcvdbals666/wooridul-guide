@@ -160,7 +160,7 @@
   html.tablet .doc-tbl{font-size:17px}
   html.tablet .doc-tbl th,html.tablet .doc-tbl td{padding:10px 0}
   .nw{white-space:nowrap}
-  .ward-note{background:#fff;border-radius:14px;padding:14px 16px;margin:0 0 14px;font-size:16px;font-weight:600;color:#1b2a4a;line-height:1.7;text-align:center;word-break:keep-all}
+  .ward-note{background:#fff;border-radius:14px;padding:14px 12px;margin:0 0 14px;font-size:16px;font-weight:600;color:#1b2a4a;line-height:1.7;text-align:center;white-space:nowrap;overflow:hidden}
   .grp .tel-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
   .grp a.tel{display:inline-block;background:#0f5c96;color:#fff;font-weight:700;font-size:15px;padding:8px 12px;border-radius:10px;text-decoration:none;white-space:nowrap}
   .grp a.tel:active{background:#0b4775}
@@ -659,7 +659,7 @@ document.addEventListener('click', e=>{
 document.getElementById('backBtn').onclick = ()=>{ if(history_.length>1){ history_.pop(); show(history_[history_.length-1],false);} };
 document.getElementById('homeBtn').onclick = ()=>{ history_.length=1; show('start',false); };
 function fitLabels(){
-  document.querySelectorAll('.view.active .row-head .label').forEach(l=>{
+  document.querySelectorAll('.view.active .row-head .label, .view.active .ward-note').forEach(l=>{
     l.style.fontSize=''; let fs=parseFloat(getComputedStyle(l).fontSize);
     while(l.scrollWidth>l.clientWidth+1 && fs>10){ fs-=0.5; l.style.fontSize=fs+'px'; }
   });
