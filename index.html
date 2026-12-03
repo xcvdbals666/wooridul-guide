@@ -57,7 +57,7 @@
   .start-hero h1{color:var(--blue-d);font-size:clamp(27px,7vw,34px);line-height:1.2;letter-spacing:-1px;margin-bottom:10px}
   .start-hero p{color:var(--muted);font-size:15px;line-height:1.6;word-break:keep-all}
 
-  main{flex:1;overflow-y:auto;padding:16px 14px 14px;display:flex;flex-direction:column}
+  main{flex:1;overflow-y:auto;scrollbar-gutter:stable;padding:16px 14px 14px;display:flex;flex-direction:column}
   .sheet{background:rgba(255,255,255,.72);backdrop-filter:blur(6px);border-radius:24px;padding:20px 12px 14px;box-shadow:var(--shadow);
     display:flex;flex-direction:column;flex:1}
   .title{display:flex;align-items:center;justify-content:center;gap:8px;margin:4px 0 18px}
@@ -658,6 +658,38 @@ document.addEventListener('click', e=>{
 });
 document.getElementById('backBtn').onclick = ()=>{ if(history_.length>1){ history_.pop(); show(history_[history_.length-1],false);} };
 document.getElementById('homeBtn').onclick = ()=>{ history_.length=1; show('start',false); };
+
+/* 새로고침해도 보던 화면·펼친 항목·스크롤 위치 유지 (탭을 닫으면 초기화) */
+const STATE_KEY='wooridul-guide-state';
+function saveState(){
+  try{
+    const active=document.querySelector('.view.active');
+    const open={};
+    document.querySelectorAll('.view').forEach(v=>{
+      open[v.id]=[...v.querySelectorAll('.list > .row')].map((r,i)=>r.classList.contains('open')?i:-1).filter(i=>i>=0);
+    });
+    sessionStorage.setItem(STATE_KEY, JSON.stringify({hist:history_, open, scroll:active?active.scrollTop:0}));
+  }catch(e){}
+}
+function restoreState(){
+  let st; try{ st=JSON.parse(sessionStorage.getItem(STATE_KEY)); }catch(e){}
+  if(!st || !Array.isArray(st.hist) || !st.hist.length) return;
+  const ok=st.hist.filter(id=>document.getElementById('v-'+id));
+  if(!ok.length) return;
+  history_.length=0; history_.push(...ok);
+  Object.entries(st.open||{}).forEach(([vid,idx])=>{
+    const rows=document.querySelectorAll('#'+vid+' .list > .row');
+    rows.forEach((r,i)=>{ const on=idx.includes(i); r.classList.toggle('open',on); r.querySelector('.row-head')?.setAttribute('aria-expanded',on); });
+  });
+  show(ok[ok.length-1], false);
+  const v=document.querySelector('.view.active'), y=st.scroll||0;
+  v.scrollTop=y; requestAnimationFrame(()=>{ v.scrollTop=y; setTimeout(()=>{ v.scrollTop=y; },350); });
+}
+restoreState();
+document.addEventListener('click', ()=>setTimeout(saveState,0));
+document.querySelectorAll('main.view').forEach(v=>v.addEventListener('scroll', ()=>{ clearTimeout(v._st); v._st=setTimeout(saveState,150); }, {passive:true}));
+window.addEventListener('pagehide', saveState);
+document.addEventListener('visibilitychange', ()=>{ if(document.visibilityState==='hidden') saveState(); });
 function fitLabels(){
   document.querySelectorAll('.view.active .row-head .label, .view.active .ward-note').forEach(l=>{
     l.style.fontSize=''; let fs=parseFloat(getComputedStyle(l).fontSize);
